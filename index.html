@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Padmaja ✨</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+    :root {
+        --pink: #ff1493;
+        --glow: #ff69b4;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+        background: radial-gradient(circle at 50% 30%, #2a0055 0%, #0a001f 40%, #000 80%);
+        overflow: hidden;
+        color: white;
+        text-align: center;
+        height: 100vh;
+        perspective: 1400px;
+        -webkit-perspective: 1400px;
+    }
+
+    /* Premium layered starry sky */
+    #stars { position: absolute; inset: 0; z-index: 1; }
+    .star {
+        position: absolute;
+        background: white;
+        border-radius: 50%;
+        box-shadow: 0 0 8px #fff, 0 0 16px var(--glow);
+        animation: twinkle linear infinite alternate;
+        will-change: opacity;
+    }
+    @keyframes twinkle {
+        from { opacity: 0.25; }
+        to { opacity: 1; }
+    }
+
+    /* Shooting stars */
+    .shooting-star {
+        position: absolute;
+        font-size: 18px;
+        color: #fff;
+        text-shadow: 0 0 15px #ff69b4;
+        animation: shoot 1.8s linear forwards;
+        z-index: 2;
+        will-change: transform;
+    }
+    @keyframes shoot {
+        0%   { transform: translate(0, 0) rotate(-35deg); opacity: 1; }
+        100% { transform: translate(180vw, -120vh) rotate(-35deg); opacity: 0; }
+    }
+
+    /* Glassmorphic card - ultra premium */
+    .card {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 340px;
+        max-width: 94vw;
+        transform: translate(-50%, -50%);
+        background: rgba(255,255,255,0.07);
+        backdrop-filter: blur(22px);
+        -webkit-backdrop-filter: blur(22px);
+        padding: 48px 38px;
+        border-radius: 32px;
+        border: 1.5px solid rgba(255,105,180,0.35);
+        box-shadow: 
+            0 0 60px rgba(255,105,180,0.7),
+            inset 0 0 40px rgba(255,255,255,0.18);
+        transition: transform 0.12s cubic-bezier(0.23,1,0.32,1);
+        z-index: 20;
+        will-change: transform;
+    }
+
+    h1 {
+        margin: 0 0 12px;
+        font-size: clamp(28px, 6vw, 42px);
+        font-weight: 800;
+        background: linear-gradient(90deg, #fff, #ff6fa8, #fff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-shadow: 0 0 30px var(--glow);
+    }
+
+    #name {
+        color: #ff1493;
+        text-shadow: 0 0 35px #ff1493, 0 0 55px #ff69b4;
+        animation: namePulse 3s ease-in-out infinite;
+    }
+    @keyframes namePulse {
+        0%,100% { filter: brightness(1); }
+        50% { filter: brightness(1.35); }
+    }
+
+    /* Gift with premium hover & bob */
+    #gift {
+        font-size: 92px;
+        cursor: pointer;
+        display: block;
+        margin: 15px auto;
+        animation: giftBob 2s ease-in-out infinite;
+        transition: all 0.4s cubic-bezier(0.68,-0.55,0.27,1.55);
+        will-change: transform;
+    }
+    #gift:hover { transform: scale(1.32) rotate(18deg) !important; }
+    @keyframes giftBob {
+        0%,100% { transform: translateY(0); }
+        50% { transform: translateY(-22px); }
+    }
+
+    /* Photo reveal with frame & ribbon */
+    #photo {
+        width: 100%;
+        max-width: 270px;
+        border-radius: 26px;
+        margin: 22px auto;
+        display: none;
+        box-shadow: 0 0 45px #ff1493, 0 0 80px rgba(255,105,180,0.6);
+        border: 8px solid rgba(255,255,255,0.15);
+        position: relative;
+        will-change: transform, opacity;
+    }
+    #photo::after {
+        content: "🎀";
+        position: absolute;
+        top: -18px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 42px;
+        z-index: 10;
+    }
+
+    /* Message */
+    #message {
+        margin-top: 24px;
+        font-size: 19.5px;
+        line-height: 1.6;
+        min-height: 92px;
+        display: none;
+        text-shadow: 0 0 12px rgba(255,255,255,0.7);
+    }
+    #message.typing::after {
+        content: "✨";
+        animation: blink 0.7s infinite;
+        margin-left: 4px;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* Cake */
+    #cake {
+        margin-top: 18px;
+        display: none;
+        font-size: 68px;
+        position: relative;
+        will-change: transform;
+    }
+    .candles {
+        position: absolute;
+        top: -38px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 38px;
+        display: flex;
+        gap: 12px;
+        animation: candleFlicker 1.2s infinite alternate;
+    }
+    @keyframes candleFlicker {
+        0% { transform: translateX(-50%) rotate(-4deg); }
+        100% { transform: translateX(-50%) rotate(4deg); }
+    }
+
+    /* Replay & Wish buttons */
+    .btn {
+        margin: 18px 8px 0;
+        padding: 14px 32px;
+        font-size: 17px;
+        font-weight: 600;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        box-shadow: 0 0 30px var(--glow);
+        transition: all 0.3s cubic-bezier(0.68,-0.55,0.27,1.55);
+    }
+    #replay { background: linear-gradient(45deg, #ff1493, #ff69b4); color: white; }
+    #wishBtn { background: linear-gradient(45deg, #00ffaa, #00ccff); color: #000; display: none; }
+
+    /* All floating elements */
+    .heart, .petal, .balloon {
+        position: absolute;
+        z-index: 8;
+        will-change: transform, opacity;
+    }
+    .heart { font-size: 26px; animation: heartFloat 7s linear forwards; }
+    .petal  { font-size: 22px; animation: petalFloat 8.5s linear forwards; filter: drop-shadow(0 0 10px #ff69b4); }
+    .balloon { font-size: 46px; animation: balloonFloat 9s linear forwards; }
+
+    @keyframes heartFloat  { 0%{transform:translateY(110vh) rotate(0deg);opacity:1} 100%{transform:translateY(-120vh) rotate(25deg);opacity:0} }
+    @keyframes petalFloat  { 0%{transform:translateY(110vh) rotate(0deg);opacity:1} 100%{transform:translateY(-140vh) rotate(-40deg);opacity:0} }
+    @keyframes balloonFloat { 0%{transform:translateY(110vh) rotate(-12deg);opacity:1} 100%{transform:translateY(-130vh) rotate(18deg);opacity:0} }
+
+    /* Fireworks */
+    .fire {
+        position: absolute;
+        font-size: 36px;
+        z-index: 12;
+        animation: boom 1.25s forwards;
+        will-change: transform, opacity;
+    }
+    @keyframes boom {
+        0%   { transform: scale(0) rotate(0deg); opacity: 1; }
+        60%  { transform: scale(3.2) rotate(32deg); }
+        100% { transform: scale(3.8) rotate(-28deg); opacity: 0; }
+    }
+
+    /* Confetti canvas */
+    #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 5; }
+
+    /* Music controls */
+    #musicControls {
+        position: absolute;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 30;
+        display: none;
+        background: rgba(0,0,0,0.4);
+        padding: 8px 18px;
+        border-radius: 50px;
+        gap: 12px;
+    }
+</style>
+</head>
+<body>
+
+<div id="stars"></div>
+<canvas id="confetti"></canvas>
+
+<div class="card" id="mainCard">
+    <h1>🎉 Happy Birthday <span id="name">Padmaja</span> 🎉</h1>
+    <div id="gift" onclick="openGift()">🎁</div>
+    <img id="photo" src="photo.jpg" alt="Padmaja">
+    <div id="cake"><span>🎂</span><div class="candles">🕯️🕯️🕯️🕯️</div></div>
+    <div id="message"></div>
+    
+    <button id="replay" class="btn" onclick="location.reload()">🎉 Replay Celebration</button>
+    <button id="wishBtn" class="btn" onclick="makeWish()">✨ Make a Wish</button>
+
+    <audio id="music" loop>
+        <source src="music.mp3" type="audio/mp3">
+    </audio>
+</div>
+
+<div id="musicControls">
+    <button onclick="toggleMusic()" style="background:none;border:none;font-size:22px;cursor:pointer;">🎵</button>
+    <button onclick="toggleMusic()" style="background:none;border:none;font-size:18px;color:#ff69b4;cursor:pointer;">⏸</button>
+</div>
+
+<script>
+// ==================== ULTRA PREMIUM ANIMATIONS ====================
+
+// 1. Super rich stars
+for (let i = 0; i < 280; i++) {
+    let star = document.createElement("div");
+    star.className = "star";
+    const size = Math.random() * 4 + 1.2;
+    star.style.width = star.style.height = `${size}px`;
+    star.style.left = `${Math.random()*100}vw`;
+    star.style.top = `${Math.random()*100}vh`;
+    star.style.animationDuration = `${Math.random()*2.8 + 1.8}s`;
+    document.getElementById("stars").appendChild(star);
+}
+
+// 2. Shooting stars (rare & beautiful)
+function shootingStars() {
+    setInterval(() => {
+        if (Math.random() < 0.6) {
+            const ss = document.createElement("div");
+            ss.className = "shooting-star";
+            ss.innerHTML = "✨";
+            ss.style.left = `${Math.random()*40 - 10}vw`;
+            ss.style.top = `${Math.random()*35}vh`;
+            document.body.appendChild(ss);
+            setTimeout(() => ss.remove(), 2000);
+        }
+    }, 1800);
+}
+
+// 3. Confetti (ultra smooth)
+const canvas = document.getElementById('confetti');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+let particles = [];
+
+class Particle {
+    constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * -200;
+        this.size = Math.random() * 11 + 6;
+        this.speedY = Math.random() * 5 + 6;
+        this.speedX = Math.random() * 4 - 2;
+        this.color = `hsl(${Math.random()*360},100%,70%)`;
+        this.rotation = Math.random() * 360;
+        this.rotSpeed = Math.random() * 14 - 7;
+        this.shape = Math.random() > 0.45 ? 'rect' : 'circle';
+    }
+    update() {
+        this.y += this.speedY;
+        this.x += this.speedX;
+        this.speedY += 0.085;
+        this.rotation += this.rotSpeed;
+        this.speedX *= 0.98;
+    }
+    draw() {
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        ctx.rotate(this.rotation * Math.PI / 180);
+        ctx.fillStyle = this.color;
+        if (this.shape === 'rect') {
+            ctx.fillRect(-this.size/2, -this.size/2, this.size, this.size*0.65);
+        } else {
+            ctx.beginPath(); ctx.arc(0,0,this.size/2,0,Math.PI*2); ctx.fill();
+        }
+        ctx.restore();
+    }
+}
+
+function launchConfetti(count) {
+    for (let i = 0; i < count; i++) particles.push(new Particle());
+}
+function animateConfetti() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    for (let i = particles.length-1; i >= 0; i--) {
+        particles[i].update();
+        particles[i].draw();
+        if (particles[i].y > canvas.height + 50) particles.splice(i,1);
+    }
+    if (particles.length > 0) requestAnimationFrame(animateConfetti);
+}
+window.addEventListener('resize', () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+});
+
+// 4. Mouse tilt 3D effect on card
+const card = document.getElementById('mainCard');
+document.addEventListener('mousemove', (e) => {
+    const x = (window.innerWidth / 2 - e.clientX) / 22;
+    const y = (window.innerHeight / 2 - e.clientY) / 22;
+    card.style.transform = `translate(-50%, -50%) rotateX(\( {y}deg) rotateY( \){x}deg)`;
+});
+
+// 5. All floating animations
+function createFloater(className, emojis, interval, duration) {
+    setInterval(() => {
+        const el = document.createElement("div");
+        el.className = className;
+        el.innerHTML = emojis[Math.floor(Math.random()*emojis.length)];
+        el.style.left = `${Math.random()*100}vw`;
+        el.style.fontSize = `${18 + Math.random()*32}px`;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), duration);
+    }, interval);
+}
+
+// Hearts, petals & balloons
+function startAllFloaters() {
+    createFloater("heart", ["💖","💗","💓","💕","💞"], 180, 7500);
+    createFloater("petal", ["🌹","🌸","🌺","🥀"], 240, 9000);
+    createFloater("balloon", ["🎈","🎈","🪩","🎉"], 320, 9500);
+}
+
+// Fireworks
+function fireworks() {
+    const fx = ["✨","🌟","🎆","💥","🪄","🔥"];
+    setInterval(() => {
+        const f = document.createElement("div");
+        f.className = "fire";
+        f.innerHTML = fx[Math.floor(Math.random()*fx.length)];
+        f.style.left = `${Math.random()*100}vw`;
+        f.style.top = `${Math.random()*55 + 12}vh`;
+        f.style.color = `hsl(${Math.random()*360},100%,85%)`;
+        document.body.appendChild(f);
+        setTimeout(() => f.remove(), 1500);
+    }, 480);
+}
+
+// Music
+let musicPlaying = true;
+function toggleMusic() {
+    const audio = document.getElementById("music");
+    if (musicPlaying) audio.pause();
+    else audio.play();
+    musicPlaying = !musicPlaying;
+}
+
+// Wish button effect
+function makeWish() {
+    launchConfetti(220);
+    createFloater("heart", ["💖","💗","💓"], 60, 4200);
+    const wishText = document.createElement("div");
+    wishText.style.cssText = "position:absolute;top:30%;left:50%;transform:translate(-50%,-50%);font-size:38px;color:#fff;text-shadow:0 0 40px #ff1493;animation:fadeWish 3.5s forwards;z-index:30;";
+    wishText.innerHTML = "🌟 Wish Granted! 🌟";
+    document.body.appendChild(wishText);
+    setTimeout(() => wishText.remove(), 3800);
+}
+
+// ==================== OPEN THE GIFT ====================
+function openGift() {
+    const audio = document.getElementById("music");
+    audio.play();
+    document.getElementById("musicControls").style.display = "flex";
+
+    // Stop gift bob
+    document.getElementById("gift").style.animation = "none";
+
+    // Photo reveal (premium)
+    const photo = document.getElementById("photo");
+    photo.style.display = "block";
+    photo.style.opacity = "0";
+    photo.style.transform = "scale(0.3) rotate(-8deg)";
+    setTimeout(() => {
+        photo.style.transition = "all 1.4s cubic-bezier(0.34,1.56,0.64,1)";
+        photo.style.opacity = "1";
+        photo.style.transform = "scale(1) rotate(0deg)";
+    }, 50);
+
+    // Cake reveal
+    const cake = document.getElementById("cake");
+    cake.style.display = "block";
+    cake.style.opacity = "0";
+    setTimeout(() => { cake.style.transition = "all 1s"; cake.style.opacity = "1"; }, 800);
+
+    // Typing message
+    const msg = document.getElementById("message");
+    const text = "Dear Padmaja, today the whole universe is celebrating the most beautiful soul on Earth. May your year be filled with magic, love, success & every dream coming true. You deserve the entire sky of happiness! 💖🌸";
+    let i = 0;
+    msg.innerHTML = "";
+    msg.style.display = "block";
+    msg.classList.add("typing");
+
+    const typeInterval = setInterval(() => {
+        if (i < text.length) {
+            msg.innerHTML += text.charAt(i);
+            i++;
+        } else {
+            clearInterval(typeInterval);
+            msg.classList.remove("typing");
+            document.getElementById("replay").style.display = "inline-block";
+            document.getElementById("wishBtn").style.display = "inline-block";
+        }
+    }, 38);
+
+    // Launch EVERYTHING
+    startAllFloaters();
+    fireworks();
+    shootingStars();
+    launchConfetti(240);
+    animateConfetti();
+    setTimeout(() => launchConfetti(180), 700);
+    setTimeout(() => launchConfetti(140), 1600);
+    setTimeout(() => launchConfetti(110), 2600);
+}
+</script>
+</body>
+</html>
